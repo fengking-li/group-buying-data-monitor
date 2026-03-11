@@ -7,7 +7,7 @@
 
 import asyncio
 import logging
-from typing import Dict, List, Callable, Any
+from typing import Dict, List, Callable, Any, Optional
 from datetime import datetime, time
 from dataclasses import dataclass
 from enum import Enum
