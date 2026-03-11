@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.data_collector import CollectorFactory, ShopInfo, PlatformConfig
 from src.config_manager import ConfigManager
 from src.feishu_notifier import FeishuNotifier
-from src.scheduler import Scheduler, TaskType, TimeWindow
+from src.scheduler import TaskType, TimeWindow
 
 class TestIntegration:
     """集成测试类"""
@@ -206,18 +206,18 @@ class TestIntegration:
         print("测试调度器...")
         
         # 测试时间窗口
-        from datetime import time
+        from datetime import time, datetime
         window = TimeWindow(time(10, 0), time(20, 0), 60)
         
         # 测试时间窗口判断
-        test_time = time(15, 30)
-        assert window.is_within_window(test_time) == True
+        test_datetime = datetime(2026, 3, 11, 15, 30)
+        assert window.is_within_window(test_datetime) == True
         
-        test_time_late = time(21, 0)
-        assert window.is_within_window(test_time_late) == False
+        test_datetime_late = datetime(2026, 3, 11, 21, 0)
+        assert window.is_within_window(test_datetime_late) == False
         
-        test_time_early = time(9, 0)
-        assert window.is_within_window(test_time_early) == False
+        test_datetime_early = datetime(2026, 3, 11, 9, 0)
+        assert window.is_within_window(test_datetime_early) == False
         
         print("✅ 调度器测试通过")
         print()
