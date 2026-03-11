@@ -304,6 +304,14 @@ MIT License
 - 问题反馈：https://github.com/yourusername/group-buying-data-monitor/issues
 - 文档：https://github.com/yourusername/group-buying-data-monitor/wiki
 
+## 部署指南
+
+详细部署说明请参考 [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)，包括：
+- OpenClaw技能集成部署
+- 独立运行部署
+- Docker容器化部署
+- 配置说明和故障排除
+
 ---
 
 **版本**: 1.0.0  
