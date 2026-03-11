@@ -10,7 +10,9 @@ from datetime import datetime
 import sys
 
 # 配置
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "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")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+if not GITHUB_TOKEN:
+    raise ValueError("GITHUB_TOKEN environment variable is required")
 REPO_OWNER = "fengking-li"
 REPO_NAME = "group-buying-data-monitor"
 ISSUE_NUMBER = 1
