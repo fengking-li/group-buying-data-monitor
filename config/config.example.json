@@ -1,0 +1,158 @@
+{
+  "feishu": {
+    "webhook_url": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_TOKEN",
+    "enabled": true,
+    "at_users": ["user_id_1", "user_id_2"],
+    "at_all": false
+  },
+  "platforms": {
+    "dianping": {
+      "enabled": true,
+      "requires_login": true,
+      "login_url": "https://account.dianping.com/login",
+      "request_interval": 10,
+      "max_retries": 5
+    },
+    "meituan": {
+      "enabled": true,
+      "requires_login": false,
+      "request_interval": 3,
+      "max_retries": 3
+    },
+    "eleme": {
+      "enabled": true,
+      "requires_login": false,
+      "request_interval": 3,
+      "max_retries": 3
+    },
+    "gaode": {
+      "enabled": true,
+      "requires_login": false,
+      "request_interval": 5,
+      "max_retries": 3
+    },
+    "douyin": {
+      "enabled": true,
+      "requires_login": true,
+      "request_interval": 5,
+      "max_retries": 3
+    }
+  },
+  "scheduler": {
+    "review_platforms": ["dianping", "douyin", "gaode"],
+    "food_delivery_platforms": ["meituan", "eleme"],
+    "review_window": "10:00-20:00",
+    "review_interval_hours": 2,
+    "lunch_window": "10:30-12:30",
+    "dinner_window": "17:00-19:00",
+    "food_interval_minutes": 30
+  },
+  "shops": [
+    {
+      "shop_id": "shop001",
+      "name": "示例门店 - 大众点评",
+      "description": "这是一个示例门店，用于测试大众点评数据采集",
+      "platforms": {
+        "dianping": {
+          "url": "https://www.dianping.com/shop/12345678",
+          "credentials": {
+            "username": "your_dianping_username",
+            "password": "your_dianping_password"
+          },
+          "enabled": true,
+          "monitoring_interval_minutes": 60
+        }
+      }
+    },
+    {
+      "shop_id": "shop002",
+      "name": "示例门店 - 美团",
+      "description": "这是一个示例门店，用于测试美团数据采集",
+      "platforms": {
+        "meituan": {
+          "url": "https://www.meituan.com/shop/12345678",
+          "enabled": true,
+          "monitoring_interval_minutes": 30
+        }
+      }
+    },
+    {
+      "shop_id": "shop003",
+      "name": "示例门店 - 饿了么",
+      "description": "这是一个示例门店，用于测试饿了么数据采集",
+      "platforms": {
+        "eleme": {
+          "url": "https://www.ele.me/shop/12345678",
+          "enabled": true,
+          "monitoring_interval_minutes": 30
+        }
+      }
+    },
+    {
+      "shop_id": "shop004",
+      "name": "示例门店 - 高德地图",
+      "description": "这是一个示例门店，用于测试高德地图数据采集",
+      "platforms": {
+        "gaode": {
+          "url": "https://www.amap.com/place/12345678",
+          "enabled": true,
+          "monitoring_interval_minutes": 120
+        }
+      }
+    },
+    {
+      "shop_id": "shop005",
+      "name": "示例门店 - 抖音",
+      "description": "这是一个示例门店，用于测试抖音数据采集",
+      "platforms": {
+        "douyin": {
+          "url": "https://www.douyin.com/user/12345678",
+          "credentials": {
+            "username": "your_douyin_username",
+            "password": "your_douyin_password"
+          },
+          "enabled": true,
+          "monitoring_interval_minutes": 240
+        }
+      }
+    }
+  ],
+  "storage": {
+    "type": "sqlite",
+    "database_path": "data/monitoring.db",
+    "backup_enabled": true,
+    "backup_interval_hours": 24
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/monitoring.log",
+    "max_size_mb": 10,
+    "backup_count": 5,
+    "console_enabled": true
+  },
+  "monitoring": {
+    "health_check_interval_minutes": 5,
+    "alert_on_failure": true,
+    "alert_threshold": 3,
+    "retry_on_failure": true,
+    "max_retries": 3
+  },
+  "proxy": {
+    "enabled": false,
+    "http_proxy": "http://proxy.example.com:8080",
+    "https_proxy": "http://proxy.example.com:8080",
+    "bypass_local": true
+  },
+  "performance": {
+    "max_concurrent_tasks": 5,
+    "task_timeout_seconds": 60,
+    "browser_timeout_seconds": 30,
+    "headless_mode": true
+  },
+  "notifications": {
+    "real_time_alerts": true,
+    "daily_summary": true,
+    "weekly_report": true,
+    "error_notifications": true
+  }
+}
