@@ -5,26 +5,26 @@ from playwright.async_api import async_playwright
 
 logger = logging.getLogger(__name__)
 
-# Заглушка для анти-парсинга: stealth-модуль часто нужен для обхода Cloudflare
+# Stealth module snippet to bypass Cloudflare/Anti-bot defenses
 stealth_js = """
-// Подделываем webdriver и другие параметры
+// Spoof webdriver and other properties to mimic a real user
 Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
 """
 
 class ReviewsScraper:
     """
-    Класс для сбора отзывов с жестких платформ (大众点评, 抖音来客, 高德地图).
-    Использует Playwright (через Chromium) для рендеринга JS и обхода простейшей защиты.
+    Scraper for complex review platforms (Dianping, Douyin, Amap).
+    Uses Playwright (Chromium) for JS rendering and simple anti-bot bypass.
     """
     def __init__(self, headless=True):
         self.headless = headless
 
     async def scrape_dianping(self, shop_id, cookies=None):
         """
-        Dianping - самый сложный сайт. Требует авторизации и хороших прокси.
-        Здесь мы симулируем заход на страницу ресторана и сбор отзывов.
+        Dianping - the most heavily guarded site. Requires auth and good proxies.
+        We simulate a user visiting the restaurant page and scraping reviews.
         """
-        logger.info(f"Начинаем скрапинг Dianping для {shop_id}")
+        logger.info(f"Starting Dianping scrape for {shop_id}")
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=self.headless)
             context = await browser.new_context(
@@ -40,41 +40,40 @@ class ReviewsScraper:
             url = f"https://www.dianping.com/shop/{shop_id}/review_all"
             try:
                 await page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                # Имитируем чтение страницы человеком (рандомная задержка)
+                # Simulate human reading time (random delay)
                 await page.wait_for_timeout(random.randint(2000, 5000))
                 
-                # TODO: Написать парсер CSS-селекторов для извлечения "口味分, 环境分, 服务分" и текста
-                # Это абстракция:
+                # TODO: Implement CSS selector parsing for taste, environment, service scores
+                # Mock result for the architecture skeleton:
                 reviews_count = 12
                 avg_score = 4.8
                 
-                logger.info(f"Dianping [{shop_id}] - Успешно. Новых отзывов: {reviews_count}")
+                logger.info(f"Dianping [{shop_id}] - Success. New reviews: {reviews_count}")
                 return {"platform": "Dianping", "new_reviews": reviews_count, "avg_score": avg_score}
                 
             except Exception as e:
-                logger.error(f"Ошибка при скрапинге Dianping: {e}")
+                logger.error(f"Error scraping Dianping: {e}")
             finally:
                 await browser.close()
 
     async def scrape_douyin(self, shop_url):
-        logger.info(f"Начинаем скрапинг Douyin (TikTok) для {shop_url}")
-        # Douyin Local часто работает через API кабинета (Douyin Life)
-        # Симуляция
-        await asyncio.sleep(2)
+        logger.info(f"Starting Douyin (TikTok) scrape for {shop_url}")
+        # Douyin Local often works through the merchant backend API
+        await asyncio.sleep(2)  # Simulate network request
         return {"platform": "Douyin", "new_reviews": 8, "avg_score": 4.9}
 
     async def scrape_amap(self, shop_url):
-        logger.info(f"Начинаем скрапинг Amap (高德) для {shop_url}")
-        await asyncio.sleep(1)
+        logger.info(f"Starting Amap (Gaode) scrape for {shop_url}")
+        await asyncio.sleep(1)  # Simulate network request
         return {"platform": "Amap", "new_reviews": 3, "avg_score": 5.0}
 
 def get_all_reviews(shop_config):
-    """Синхронная обертка для вызова из планировщика"""
+    """Synchronous wrapper callable by the APScheduler"""
     scraper = ReviewsScraper(headless=True)
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     
-    # Запускаем сбор параллельно
+    # Run scrapers concurrently
     tasks = [
         scraper.scrape_dianping(shop_config.get("dianping_id", "12345678")),
         scraper.scrape_douyin(shop_config.get("douyin_url", "")),

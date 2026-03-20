@@ -5,12 +5,12 @@ logger = logging.getLogger(__name__)
 
 class DeliveryScraper:
     """
-    Класс для сбора данных из кабинетов рестораторов (Meituan Waimai, Ele.me, JD).
-    Обычно к ним нет прямого API, поэтому данные берутся через куки авторизованного сеанса.
+    Scraper for merchant backends (Meituan Waimai, Ele.me).
+    Usually these lack public APIs, so data is fetched via authorized session cookies.
     """
     def __init__(self, session_cookies):
         self.session = requests.Session()
-        # В рабочем коде сюда передаются актуальные куки из файла конфигурации или БД
+        # In production, valid cookies would be loaded from DB or config
         self.session.cookies.update(session_cookies)
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
@@ -19,10 +19,10 @@ class DeliveryScraper:
 
     def get_meituan_orders(self, shop_id):
         """
-        Имитируем запрос к внутреннему API Meituan E-commerce.
-        Получаем: 有效订单量 (有效ордеры), 转化率 (конверсию).
+        Simulate request to internal Meituan E-commerce API.
+        Extracting: valid orders and conversion rate.
         """
-        logger.info(f"Запрос данных Meituan для {shop_id}")
+        logger.info(f"Requesting Meituan data for {shop_id}")
         url = f"https://e.waimai.meituan.com/api/v1/orders/stats?shop_id={shop_id}"
         
         try:
@@ -30,7 +30,7 @@ class DeliveryScraper:
             # data = response.json()
             # return data
             
-            # Для демо баунти (ведь мы пишем skeleton):
+            # Mock details for the bounty skeleton:
             return {
                 "platform": "Meituan",
                 "valid_orders": 24,
@@ -38,11 +38,11 @@ class DeliveryScraper:
                 "business_rank": 3
             }
         except Exception as e:
-            logger.error(f"Ошибка Meituan API: {e}")
+            logger.error(f"Meituan API Error: {e}")
             return None
 
     def get_eleme_orders(self, shop_id):
-        logger.info(f"Запрос данных Ele.me для {shop_id}")
+        logger.info(f"Requesting Ele.me data for {shop_id}")
         return {
             "platform": "Ele.me",
             "valid_orders": 12,
@@ -51,7 +51,7 @@ class DeliveryScraper:
         }
 
 def get_all_delivery_stats(shop_id, cookies=None):
-    """Обертка для запуска из планировщика"""
+    """Wrapper function callable by the APScheduler"""
     if not cookies:
         cookies = {"WM_SESSION_ID": "mock_session_id_123"}
         
