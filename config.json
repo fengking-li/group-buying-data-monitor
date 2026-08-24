@@ -1,0 +1,8 @@
+{
+  "feishu_webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_TOKEN",
+  "platforms": {
+    "dianping": {"shop_id": "12345678"},
+    "douyin": {"merchant_id": "87654321"},
+    "amap": {"poi_id": "B0FFF12345"}
+  }
+}
